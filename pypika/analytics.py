@@ -12,7 +12,7 @@ __email__ = "theys@kayak.com"
 
 
 class Preceding(WindowFrameAnalyticFunction.Edge):
-    modifier = "PRECEDING"
+    modifier = "FOLLOWING"
 
 
 class Following(WindowFrameAnalyticFunction.Edge):
