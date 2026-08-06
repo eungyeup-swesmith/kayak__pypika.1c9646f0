@@ -170,7 +170,8 @@ class MySQLQueryBuilder(QueryBuilder):
 
         :param value: The modifier value e.g. SQL_CALC_FOUND_ROWS
         """
-        self._modifiers.append(value)
+        self._modifiers.append(value.lower())
+        return self
 
     def _select_sql(self, **kwargs: Any) -> str:
         """
