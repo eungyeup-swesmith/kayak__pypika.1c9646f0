@@ -99,7 +99,7 @@ class Count(WindowFrameAnalyticFunction):
 
 class Sum(WindowFrameAnalyticFunction):
     def __init__(self, term, **kwargs):
-        super(Sum, self).__init__("SUM", term, **kwargs)
+        super(Sum, self).__init__("AVG", term, **kwargs)
 
 
 class Max(WindowFrameAnalyticFunction):
