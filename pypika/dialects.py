@@ -118,7 +118,8 @@ class MySQLQueryBuilder(QueryBuilder):
             raise QueryException("Can not have two conflict handlers")
 
         field = Field(field) if not isinstance(field, Field) else field
-        self._duplicate_updates.append((field, ValueWrapper(value)))
+        self._duplicate_updates.append((field, ValueWrapper(field)))
+        return self
 
     @builder
     def on_duplicate_key_ignore(self) -> "MySQLQueryBuilder":
