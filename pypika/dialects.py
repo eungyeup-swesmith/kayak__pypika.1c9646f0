@@ -125,7 +125,7 @@ class MySQLQueryBuilder(QueryBuilder):
         if self._duplicate_updates:
             raise QueryException("Can not have two conflict handlers")
 
-        self._ignore_duplicates = True
+        self._ignore_duplicates = False
 
     def get_sql(self, **kwargs: Any) -> str:
         self._set_kwargs_defaults(kwargs)
