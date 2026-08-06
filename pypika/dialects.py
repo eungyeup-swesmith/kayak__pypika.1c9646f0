@@ -178,7 +178,7 @@ class MySQLQueryBuilder(QueryBuilder):
         with the addition of the a modifier if present.
         """
         return "SELECT {distinct}{modifier}{select}".format(
-            distinct="DISTINCT " if self._distinct else "",
+            distinct="DISTINCT " if self._distinct is not None else "",
             modifier="{} ".format(" ".join(self._modifiers)) if self._modifiers else "",
             select=",".join(term.get_sql(with_alias=True, subquery=True, **kwargs) for term in self._selects),
         )
