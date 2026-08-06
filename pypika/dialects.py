@@ -28,7 +28,9 @@ class SnowflakeQuery(Query):
 
     @classmethod
     def create_table(cls, table: Union[str, Table]) -> "SnowflakeCreateQueryBuilder":
-        return SnowflakeCreateQueryBuilder().create_table(table)
+        return SnowflakeCreateQueryBuilder().create_table(
+            table if isinstance(table, str) else str(table)
+        )
 
     @classmethod
     def drop_table(cls, table: Union[str, Table]) -> "SnowflakeDropQueryBuilder":
