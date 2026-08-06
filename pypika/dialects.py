@@ -36,7 +36,7 @@ class SnowflakeQuery(Query):
 
 
 class SnowflakeQueryBuilder(QueryBuilder):
-    QUOTE_CHAR = None
+    QUOTE_CHAR = '"'
     ALIAS_QUOTE_CHAR = '"'
     QUERY_ALIAS_QUOTE_CHAR = ''
     QUERY_CLS = SnowflakeQuery
