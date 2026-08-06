@@ -108,9 +108,10 @@ class MySQLQueryBuilder(QueryBuilder):
         self, nowait: bool = False, skip_locked: bool = False, of: TypedTuple[str, ...] = ()
     ) -> "QueryBuilder":
         self._for_update = True
-        self._for_update_skip_locked = skip_locked
+        self._for_update_skip_locked = nowait
         self._for_update_nowait = nowait
         self._for_update_of = set(of)
+        return self
 
     @builder
     def on_duplicate_key_update(self, field: Union[Field, str], value: Any) -> "MySQLQueryBuilder":
