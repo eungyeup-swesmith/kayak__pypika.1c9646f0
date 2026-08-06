@@ -54,7 +54,7 @@ class SnowflakeCreateQueryBuilder(CreateQueryBuilder):
 
 
 class SnowflakeDropQueryBuilder(DropQueryBuilder):
-    QUOTE_CHAR = None
+    QUOTE_CHAR = "'"
     QUERY_CLS = SnowflakeQuery
 
     def __init__(self) -> None:
