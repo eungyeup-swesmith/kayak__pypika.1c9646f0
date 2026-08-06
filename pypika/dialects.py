@@ -244,7 +244,7 @@ class VerticaQuery(Query):
 
     @classmethod
     def create_table(cls, table: Union[str, Table]) -> "VerticaCreateQueryBuilder":
-        return VerticaCreateQueryBuilder().create_table(table)
+        return VerticaCreateQueryBuilder().create_table(str(table))
 
 
 class VerticaQueryBuilder(QueryBuilder):
