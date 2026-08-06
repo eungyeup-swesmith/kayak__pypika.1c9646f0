@@ -155,7 +155,7 @@ class MySQLQueryBuilder(QueryBuilder):
         return " ON DUPLICATE KEY UPDATE {updates}".format(
             updates=",".join(
                 "{field}={value}".format(field=field.get_sql(**kwargs), value=value.get_sql(**kwargs))
-                for field, value in self._duplicate_updates
+                for field, value in reversed(self._duplicate_updates)
             )
         )
 
