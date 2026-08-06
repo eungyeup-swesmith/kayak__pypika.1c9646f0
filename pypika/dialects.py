@@ -226,7 +226,7 @@ class MySQLCreateQueryBuilder(CreateQueryBuilder):
 
 
 class MySQLDropQueryBuilder(DropQueryBuilder):
-    QUOTE_CHAR = "`"
+    QUOTE_CHAR = "'"
 
 
 class VerticaQuery(Query):
