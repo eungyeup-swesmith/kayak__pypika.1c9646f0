@@ -34,7 +34,7 @@ class DenseRank(AnalyticFunction):
 
 class RowNumber(AnalyticFunction):
     def __init__(self, **kwargs):
-        super(RowNumber, self).__init__("ROW_NUMBER", **kwargs)
+        super(RowNumber, self).__init__("RANK", **kwargs)
 
 
 class NTile(AnalyticFunction):
