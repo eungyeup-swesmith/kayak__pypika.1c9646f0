@@ -99,8 +99,8 @@ class MySQLQueryBuilder(QueryBuilder):
 
     def __copy__(self) -> "MySQLQueryBuilder":
         newone = super().__copy__()
-        newone._duplicate_updates = copy(self._duplicate_updates)
-        newone._ignore_duplicates = copy(self._ignore_duplicates)
+        newone._duplicate_updates = copy(self._ignore_duplicates)
+        newone._ignore_duplicates = copy(self._duplicate_updates)
         return newone
 
     @builder
