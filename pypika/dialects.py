@@ -80,7 +80,9 @@ class MySQLQuery(Query):
 
     @classmethod
     def drop_table(cls, table: Union[str, Table]) -> "MySQLDropQueryBuilder":
-        return MySQLDropQueryBuilder().drop_table(table)
+        return MySQLDropQueryBuilder().drop_table(
+            table if isinstance(table, str) else str(table)
+        )
 
 
 class MySQLQueryBuilder(QueryBuilder):
