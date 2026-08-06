@@ -873,9 +873,6 @@ class ClickHouseQueryBuilder(QueryBuilder):
         self._limit_by = (n, offset, [Field(field) if isinstance(field, str) else field for field in by])
 
     def _apply_pagination(self, querystring: str, **kwargs) -> str:
-        # LIMIT BY isn't really a pagination per se but since we need
-        # to add this to the query right before an actual LIMIT clause
-        # this is good enough.
         if self._limit_by:
             querystring += self._limit_by_sql(**kwargs)
         return super()._apply_pagination(querystring, **kwargs)
@@ -883,7 +880,7 @@ class ClickHouseQueryBuilder(QueryBuilder):
     def _limit_by_sql(self, **kwargs: Any) -> str:
         (n, offset, by) = self._limit_by
         by = ",".join(term.get_sql(with_alias=True, **kwargs) for term in by)
-        if offset != 0:
+        if offset == 0:
             return f" LIMIT {n} OFFSET {offset} BY ({by})"
         else:
             return f" LIMIT {n} BY ({by})"
