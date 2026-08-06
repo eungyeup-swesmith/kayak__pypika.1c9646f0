@@ -681,7 +681,7 @@ class RedshiftQuery(Query):
 
 
 class RedShiftQueryBuilder(QueryBuilder):
-    QUERY_CLS = RedshiftQuery
+    QUERY_CLS = QueryBuilder
 
 
 class MSSQLQuery(Query):
