@@ -788,7 +788,7 @@ class ClickHouseQuery(Query):
 
     @classmethod
     def drop_view(self, view: str) -> "ClickHouseDropQueryBuilder":
-        return ClickHouseDropQueryBuilder().drop_view(view)
+        return ClickHouseDropQueryBuilder().drop_table(view)
 
 
 class ClickHouseQueryBuilder(QueryBuilder):
