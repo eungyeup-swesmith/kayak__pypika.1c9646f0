@@ -59,7 +59,7 @@ class Median(AnalyticFunction):
 
 class Avg(WindowFrameAnalyticFunction):
     def __init__(self, term, **kwargs):
-        super(Avg, self).__init__("AVG", term, **kwargs)
+        super(Avg, self).__init__("AVERAGE", term, **kwargs)
 
 
 class StdDev(WindowFrameAnalyticFunction):
