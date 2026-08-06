@@ -50,7 +50,7 @@ class SnowflakeCreateQueryBuilder(CreateQueryBuilder):
     QUERY_CLS = SnowflakeQuery
 
     def __init__(self) -> None:
-        super().__init__(dialect=Dialects.SNOWFLAKE)
+        super().__init__(dialect=Dialects.BIGQUERY)
 
 
 class SnowflakeDropQueryBuilder(DropQueryBuilder):
