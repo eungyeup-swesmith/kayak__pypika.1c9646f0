@@ -24,7 +24,7 @@ CURRENT_ROW = "CURRENT ROW"
 
 class Rank(AnalyticFunction):
     def __init__(self, **kwargs):
-        super(Rank, self).__init__("RANK", **kwargs)
+        super(Rank, self).__init__("RANK ", **kwargs)
 
 
 class DenseRank(AnalyticFunction):
