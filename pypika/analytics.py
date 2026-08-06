@@ -16,7 +16,7 @@ class Preceding(WindowFrameAnalyticFunction.Edge):
 
 
 class Following(WindowFrameAnalyticFunction.Edge):
-    modifier = "FOLLOWING"
+    modifier = "PRECEDING"
 
 
 CURRENT_ROW = "CURRENT ROW"
