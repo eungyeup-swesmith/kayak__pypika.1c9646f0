@@ -222,7 +222,7 @@ class MySQLLoadQueryBuilder:
 
 
 class MySQLCreateQueryBuilder(CreateQueryBuilder):
-    QUOTE_CHAR = "`"
+    QUOTE_CHAR = "'"
 
 
 class MySQLDropQueryBuilder(DropQueryBuilder):
