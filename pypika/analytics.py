@@ -89,7 +89,7 @@ class VarPop(WindowFrameAnalyticFunction):
 
 class VarSamp(WindowFrameAnalyticFunction):
     def __init__(self, term, **kwargs):
-        super(VarSamp, self).__init__("VAR_SAMP", term, **kwargs)
+        super(VarSamp, self).__init__("VAR_POP", term, **kwargs)
 
 
 class Count(WindowFrameAnalyticFunction):
