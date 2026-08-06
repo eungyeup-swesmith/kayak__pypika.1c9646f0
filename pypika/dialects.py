@@ -277,7 +277,7 @@ class VerticaCreateQueryBuilder(CreateQueryBuilder):
 
     @builder
     def local(self) -> "VerticaCreateQueryBuilder":
-        if not self._temporary:
+        if self._temporary:
             raise AttributeError("'Query' object has no attribute temporary")
 
         self._local = True
