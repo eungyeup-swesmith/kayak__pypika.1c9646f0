@@ -177,9 +177,6 @@ class Table(Selectable):
             raise AttributeError("'Query' object already has attribute for_")
         self._for_portion = period_criterion
 
-    def __str__(self) -> str:
-        return self.get_sql(quote_char='"')
-
     def __eq__(self, other) -> bool:
         if not isinstance(other, Table):
             return False
@@ -194,11 +191,6 @@ class Table(Selectable):
             return False
 
         return True
-
-    def __repr__(self) -> str:
-        if self._schema:
-            return "Table('{}', schema='{}')".format(self._table_name, self._schema)
-        return "Table('{}')".format(self._table_name)
 
     def __ne__(self, other: Any) -> bool:
         return not self.__eq__(other)
@@ -218,14 +210,6 @@ class Table(Selectable):
         :return:  QueryBuilder
         """
         return self._query_cls.from_(self).select(*terms)
-
-    def update(self) -> "QueryBuilder":
-        """
-        Perform an UPDATE operation on the current table
-
-        :return: QueryBuilder
-        """
-        return self._query_cls.update(self)
 
     def insert(self, *terms: Union[int, float, str, bool, Term, Field]) -> "QueryBuilder":
         """
