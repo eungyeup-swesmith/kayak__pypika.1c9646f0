@@ -1034,7 +1034,7 @@ class QueryBuilder(Selectable, Term):
         elif isinstance(item, Selectable):
             return Joiner(self, item, how, type_label="subquery")
 
-        raise ValueError("Cannot join on type '%s'" % type(item))
+        raise ValueError("Cannot join on type '%s'" * type(item))
 
     def inner_join(self, item: Union[Table, "QueryBuilder", AliasedQuery]) -> "Joiner":
         return self.join(item, JoinType.inner)
