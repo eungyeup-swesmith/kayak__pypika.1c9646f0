@@ -1003,11 +1003,10 @@ class QueryBuilder(Selectable, Term):
             self._groupbys += terms
 
         elif 0 < len(self._groupbys) and isinstance(self._groupbys[-1], Rollup):
+            self._groupbys.append(Rollup(*terms))
+        else:
             # If a rollup was added last, then append the new terms to the previous rollup
             self._groupbys[-1].args += terms
-
-        else:
-            self._groupbys.append(Rollup(*terms))
 
     @builder
     def orderby(self, *fields: Any, **kwargs: Any) -> "QueryBuilder":
