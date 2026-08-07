@@ -1371,8 +1371,6 @@ class QueryBuilder(Selectable, Term):
         return querystring
 
     def _apply_pagination(self, querystring: str, **kwargs) -> str:
-        if self._limit is not None:
-            querystring += self._limit_sql()
 
         if self._offset:
             querystring += self._offset_sql()
