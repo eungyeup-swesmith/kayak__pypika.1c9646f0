@@ -97,12 +97,6 @@ class MySQLQueryBuilder(QueryBuilder):
         self._for_update_skip_locked = False
         self._for_update_of = set()
 
-    def __copy__(self) -> "MySQLQueryBuilder":
-        newone = super().__copy__()
-        newone._duplicate_updates = copy(self._duplicate_updates)
-        newone._ignore_duplicates = copy(self._ignore_duplicates)
-        return newone
-
     @builder
     def for_update(
         self, nowait: bool = False, skip_locked: bool = False, of: TypedTuple[str, ...] = ()
@@ -113,29 +107,11 @@ class MySQLQueryBuilder(QueryBuilder):
         self._for_update_of = set(of)
 
     @builder
-    def on_duplicate_key_update(self, field: Union[Field, str], value: Any) -> "MySQLQueryBuilder":
-        if self._ignore_duplicates:
-            raise QueryException("Can not have two conflict handlers")
-
-        field = Field(field) if not isinstance(field, Field) else field
-        self._duplicate_updates.append((field, ValueWrapper(value)))
-
-    @builder
     def on_duplicate_key_ignore(self) -> "MySQLQueryBuilder":
         if self._duplicate_updates:
             raise QueryException("Can not have two conflict handlers")
 
         self._ignore_duplicates = True
-
-    def get_sql(self, **kwargs: Any) -> str:
-        self._set_kwargs_defaults(kwargs)
-        querystring = super(MySQLQueryBuilder, self).get_sql(**kwargs)
-        if querystring:
-            if self._duplicate_updates:
-                querystring += self._on_duplicate_key_update_sql(**kwargs)
-            elif self._ignore_duplicates:
-                querystring += self._on_duplicate_key_ignore_sql()
-        return querystring
 
     def _for_update_sql(self, **kwargs) -> str:
         if self._for_update:
