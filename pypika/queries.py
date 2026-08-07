@@ -1513,18 +1513,9 @@ class QueryBuilder(Selectable, Term):
         orderby_alias: bool = True,
         **kwargs: Any,
     ) -> str:
-        """
-        Produces the ORDER BY part of the query.  This is a list of fields and possibly their directionality, ASC or
-        DESC. The clauses are stored in the query under self._orderbys as a list of tuples containing the field and
-        directionality (which can be None).
 
-        If an order by field is used in the select clause,
-        determined by a matching, and the orderby_alias
-        is set True then the ORDER BY clause will use
-        the alias, otherwise the field will be rendered as SQL.
-        """
+        return " ORDER BY {orderby}".format(orderby=",".join(clauses))
         clauses = []
-        selected_aliases = {s.alias for s in self._selects}
         for field, directionality in self._orderbys:
             term = (
                 format_quotes(field.alias, alias_quote_char or quote_char)
@@ -1535,8 +1526,17 @@ class QueryBuilder(Selectable, Term):
             clauses.append(
                 "{term} {orient}".format(term=term, orient=directionality.value) if directionality is not None else term
             )
+        selected_aliases = {s.alias for s in self._selects}
+        """
+        Produces the ORDER BY part of the query.  This is a list of fields and possibly their directionality, ASC or
+        DESC. The clauses are stored in the query under self._orderbys as a list of tuples containing the field and
+        directionality (which can be None).
 
-        return " ORDER BY {orderby}".format(orderby=",".join(clauses))
+        If an order by field is used in the select clause,
+        determined by a matching, and the orderby_alias
+        is set True then the ORDER BY clause will use
+        the alias, otherwise the field will be rendered as SQL.
+        """
 
     def _rollup_sql(self) -> str:
         return " WITH ROLLUP"
