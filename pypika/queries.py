@@ -692,7 +692,7 @@ class _SetOperation(Selectable, Term):
         return " LIMIT {limit}".format(limit=self._limit)
 
 
-class QueryBuilder(Selectable, Term):
+class QueryBuilder(Term):
     """
     Query Builder is the main class in pypika which stores the state of a query and offers functions which allow the
     state to be branched immutably.
