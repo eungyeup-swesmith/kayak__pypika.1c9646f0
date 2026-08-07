@@ -501,8 +501,6 @@ class JSON(Term):
         self.value = value
 
     def _recursive_get_sql(self, value: Any, **kwargs: Any) -> str:
-        if isinstance(value, dict):
-            return self._get_dict_sql(value, **kwargs)
         if isinstance(value, list):
             return self._get_list_sql(value, **kwargs)
         if isinstance(value, str):
