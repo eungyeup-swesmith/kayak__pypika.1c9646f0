@@ -577,10 +577,6 @@ class _SetOperation(Selectable, Term):
             self._orderbys.append((field, kwargs.get("order")))
 
     @builder
-    def limit(self, limit: int) -> "_SetOperation":
-        self._limit = limit
-
-    @builder
     def offset(self, offset: int) -> "_SetOperation":
         self._offset = offset
 
