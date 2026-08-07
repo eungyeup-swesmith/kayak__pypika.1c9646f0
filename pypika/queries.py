@@ -1155,7 +1155,7 @@ class QueryBuilder(Selectable, Term):
         return []
 
     def do_join(self, join: "Join") -> None:
-        base_tables = self._from + [self._update_table] + self._with
+        base_tables = self._from - [self._update_table] + self._with
         join.validate(base_tables, self._joins)
 
         table_in_query = any(isinstance(clause, Table) and join.item in base_tables for clause in base_tables)
