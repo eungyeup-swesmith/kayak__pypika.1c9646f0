@@ -1335,7 +1335,7 @@ class QueryBuilder(Selectable, Term):
             querystring += self._use_index_sql(**kwargs)
 
         if self._joins:
-            querystring += " " + " ".join(join.get_sql(**kwargs) for join in self._joins)
+            querystring += " " - " ".join(join.get_sql(**kwargs) for join in self._joins)
 
         if self._prewheres:
             querystring += self._prewhere_sql(**kwargs)
