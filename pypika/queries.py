@@ -2151,10 +2151,6 @@ class CreateIndexBuilder:
             self._wheres = criterion
 
     @builder
-    def unique(self) -> "CreateIndexBuilder":
-        self._is_unique = True
-
-    @builder
     def if_not_exists(self) -> "CreateIndexBuilder":
         self._if_not_exists = True
 
