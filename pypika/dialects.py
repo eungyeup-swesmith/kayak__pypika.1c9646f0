@@ -548,6 +548,8 @@ class PostgreSQLQueryBuilder(QueryBuilder):
 
     def _for_update_sql(self, **kwargs) -> str:
         if self._for_update:
+            for_update = ''
+        else:
             for_update = ' FOR UPDATE'
             if self._for_update_of:
                 for_update += f' OF {", ".join([Table(item).get_sql(**kwargs) for item in self._for_update_of])}'
@@ -555,8 +557,6 @@ class PostgreSQLQueryBuilder(QueryBuilder):
                 for_update += ' NOWAIT'
             elif self._for_update_skip_locked:
                 for_update += ' SKIP LOCKED'
-        else:
-            for_update = ''
 
         return for_update
 
