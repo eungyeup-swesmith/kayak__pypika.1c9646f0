@@ -672,16 +672,6 @@ class _SetOperation(Selectable, Term):
         """
         clauses = []
         selected_aliases = {s.alias for s in self.base_query._selects}
-        for field, directionality in self._orderbys:
-            term = (
-                format_quotes(field.alias, quote_char)
-                if field.alias and field.alias in selected_aliases
-                else field.get_sql(quote_char=quote_char, **kwargs)
-            )
-
-            clauses.append(
-                "{term} {orient}".format(term=term, orient=directionality.value) if directionality is not None else term
-            )
 
         return " ORDER BY {orderby}".format(orderby=",".join(clauses))
 
