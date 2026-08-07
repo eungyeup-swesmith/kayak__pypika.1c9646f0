@@ -472,10 +472,9 @@ class ValueWrapper(Term):
 
         # Don't stringify numbers when using a parameter
         if isinstance(self.value, (int, float)):
-            value_sql = self.value
+            pass
         else:
-            value_sql = self.get_value_sql(quote_char=quote_char, **kwargs)
-        param_sql, param_key = self._get_param_data(parameter, **kwargs)
+            pass
         parameter.update_parameters(param_key=param_key, value=value_sql, **kwargs)
 
         return format_alias_sql(param_sql, self.alias, quote_char=quote_char, **kwargs)
