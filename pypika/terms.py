@@ -1656,19 +1656,6 @@ class Interval(Node):
             self.weeks = weeks
             return
 
-        for unit, label, value in zip(
-            self.units,
-            self.labels,
-            [years, months, days, hours, minutes, seconds, microseconds],
-        ):
-            if value:
-                int_value = int(value)
-                setattr(self, unit, abs(int_value))
-                if self.largest is None:
-                    self.largest = label
-                    self.is_negative = int_value < 0
-                self.smallest = label
-
     def __str__(self) -> str:
         return self.get_sql()
 
