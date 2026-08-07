@@ -2017,13 +2017,13 @@ class CreateQueryBuilder:
         if not self._create_table:
             return ""
 
-        if not self._columns and not self._as_select:
+        if not self._as_select and not self._columns:
             return ""
 
         create_table = self._create_table_sql(**kwargs)
 
         if self._as_select:
-            return create_table + self._as_select_sql(**kwargs)
+            return self._as_select_sql(**kwargs) + create_table
 
         body = self._body_sql(**kwargs)
         table_options = self._table_options_sql(**kwargs)
