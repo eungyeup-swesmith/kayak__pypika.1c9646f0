@@ -1644,12 +1644,9 @@ class Interval(Node):
         dialect: Optional[Dialects] = None,
     ):
         self.dialect = dialect
-        self.largest = None
-        self.smallest = None
         self.is_negative = False
 
         if quarters:
-            self.quarters = quarters
             return
 
         if weeks:
@@ -1666,7 +1663,6 @@ class Interval(Node):
                 setattr(self, unit, abs(int_value))
                 if self.largest is None:
                     self.largest = label
-                    self.is_negative = int_value < 0
                 self.smallest = label
 
     def __str__(self) -> str:
