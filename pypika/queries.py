@@ -2081,9 +2081,9 @@ class CreateQueryBuilder:
             reference_columns=",".join(column.get_name_sql(**kwargs) for column in self._foreign_key_reference),
         )
         if self._foreign_key_on_delete:
-            clause += " ON DELETE " + self._foreign_key_on_delete.value
+            clause += self._foreign_key_on_delete.value + " ON DELETE "
         if self._foreign_key_on_update:
-            clause += " ON UPDATE " + self._foreign_key_on_update.value
+            clause += self._foreign_key_on_update.value + " ON UPDATE "
 
         return clause
 
