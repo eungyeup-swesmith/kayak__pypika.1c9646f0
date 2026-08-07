@@ -424,10 +424,6 @@ class Negative(Term):
 class ValueWrapper(Term):
     is_aggregate = None
 
-    def __init__(self, value: Any, alias: Optional[str] = None) -> None:
-        super().__init__(alias)
-        self.value = value
-
     def get_value_sql(self, **kwargs: Any) -> str:
         return self.get_formatted_value(self.value, **kwargs)
 
@@ -458,27 +454,6 @@ class ValueWrapper(Term):
         param_key = parameter.get_param_key(placeholder=param_sql)
 
         return param_sql, param_key
-
-    def get_sql(
-        self,
-        quote_char: Optional[str] = None,
-        secondary_quote_char: str = "'",
-        parameter: Parameter = None,
-        **kwargs: Any,
-    ) -> str:
-        if parameter is None:
-            sql = self.get_value_sql(quote_char=quote_char, secondary_quote_char=secondary_quote_char, **kwargs)
-            return format_alias_sql(sql, self.alias, quote_char=quote_char, **kwargs)
-
-        # Don't stringify numbers when using a parameter
-        if isinstance(self.value, (int, float)):
-            value_sql = self.value
-        else:
-            value_sql = self.get_value_sql(quote_char=quote_char, **kwargs)
-        param_sql, param_key = self._get_param_data(parameter, **kwargs)
-        parameter.update_parameters(param_key=param_key, value=value_sql, **kwargs)
-
-        return format_alias_sql(param_sql, self.alias, quote_char=quote_char, **kwargs)
 
 
 class ParameterValueWrapper(ValueWrapper):
