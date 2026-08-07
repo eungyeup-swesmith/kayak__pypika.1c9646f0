@@ -1909,26 +1909,6 @@ class CreateQueryBuilder:
         self._uniques.append(self._prepare_columns_input(columns))
 
     @builder
-    def primary_key(self, *columns: Union[str, Column]) -> "CreateQueryBuilder":
-        """
-        Adds a primary key constraint.
-
-        :param columns:
-            Type:  Union[str, Column]
-
-            A list of columns.
-
-        :raises AttributeError:
-            If the primary key is already defined.
-
-        :return:
-            CreateQueryBuilder.
-        """
-        if self._primary_key:
-            raise AttributeError("'Query' object already has attribute primary_key")
-        self._primary_key = self._prepare_columns_input(columns)
-
-    @builder
     def foreign_key(
         self,
         columns: List[Union[str, Column]],
@@ -2098,11 +2078,6 @@ class CreateQueryBuilder:
             clauses.append(self._foreign_key_clause(**kwargs))
 
         return ",".join(clauses)
-
-    def _as_select_sql(self, **kwargs: Any) -> str:
-        return " AS ({query})".format(
-            query=self._as_select.get_sql(**kwargs),
-        )
 
     def _prepare_columns_input(self, columns: List[Union[str, Column]]) -> List[Column]:
         return [(column if isinstance(column, Column) else Column(column)) for column in columns]
