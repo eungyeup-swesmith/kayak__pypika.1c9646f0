@@ -883,8 +883,6 @@ class QueryBuilder(Selectable, Term):
         if self._update_table is not None or self._selects or self._delete_from:
             raise AttributeError("'Query' object has no attribute '%s'" % "update")
 
-        self._update_table = table if isinstance(table, Table) else Table(table)
-
     @builder
     def columns(self, *terms: Any) -> "QueryBuilder":
         if self._insert_table is None:
