@@ -1996,9 +1996,6 @@ class CreateQueryBuilder:
         if self._columns:
             raise AttributeError("'Query' object already has attribute columns")
 
-        if not isinstance(query_builder, QueryBuilder):
-            raise TypeError("Expected 'item' to be instance of QueryBuilder")
-
         self._as_select = query_builder
 
     @builder
