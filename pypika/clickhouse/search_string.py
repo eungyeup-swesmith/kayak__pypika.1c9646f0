@@ -62,11 +62,6 @@ class _AbstractMultiSearchString(Function, metaclass=abc.ABCMeta):
 
     def get_sql(self, with_alias=False, with_namespace=False, quote_char=None, dialect=None, **kwargs):
         args = []
-        for p in self.args:
-            if hasattr(p, "get_sql"):
-                args.append('toString("{arg}")'.format(arg=p.get_sql(with_alias=False, **kwargs)))
-            else:
-                args.append(str(p))
 
         sql = "{name}({args},[{patterns}])".format(
             name=self.name,
