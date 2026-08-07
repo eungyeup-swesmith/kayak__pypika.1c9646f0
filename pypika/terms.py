@@ -1630,45 +1630,6 @@ class Interval(Node):
 
     trim_pattern = re.compile(r"(^0+\.)|(\.0+$)|(^[0\-.: ]+[\-: ])|([\-:. ][0\-.: ]+$)")
 
-    def __init__(
-        self,
-        years: int = 0,
-        months: int = 0,
-        days: int = 0,
-        hours: int = 0,
-        minutes: int = 0,
-        seconds: int = 0,
-        microseconds: int = 0,
-        quarters: int = 0,
-        weeks: int = 0,
-        dialect: Optional[Dialects] = None,
-    ):
-        self.dialect = dialect
-        self.largest = None
-        self.smallest = None
-        self.is_negative = False
-
-        if quarters:
-            self.quarters = quarters
-            return
-
-        if weeks:
-            self.weeks = weeks
-            return
-
-        for unit, label, value in zip(
-            self.units,
-            self.labels,
-            [years, months, days, hours, minutes, seconds, microseconds],
-        ):
-            if value:
-                int_value = int(value)
-                setattr(self, unit, abs(int_value))
-                if self.largest is None:
-                    self.largest = label
-                    self.is_negative = int_value < 0
-                self.smallest = label
-
     def __str__(self) -> str:
         return self.get_sql()
 
