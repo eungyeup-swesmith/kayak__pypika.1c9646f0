@@ -970,16 +970,6 @@ class QueryBuilder(Selectable, Term):
             self._havings = criterion
 
     @builder
-    def groupby(self, *terms: Union[str, int, Term]) -> "QueryBuilder":
-        for term in terms:
-            if isinstance(term, str):
-                term = Field(term, table=self._from[0])
-            elif isinstance(term, int):
-                term = Field(str(term), table=self._from[0]).wrap_constant(term)
-
-            self._groupbys.append(term)
-
-    @builder
     def with_totals(self) -> "QueryBuilder":
         self._with_totals = True
 
@@ -1042,9 +1032,6 @@ class QueryBuilder(Selectable, Term):
     def left_join(self, item: Union[Table, "QueryBuilder", AliasedQuery]) -> "Joiner":
         return self.join(item, JoinType.left)
 
-    def left_outer_join(self, item: Union[Table, "QueryBuilder", AliasedQuery]) -> "Joiner":
-        return self.join(item, JoinType.left_outer)
-
     def right_join(self, item: Union[Table, "QueryBuilder", AliasedQuery]) -> "Joiner":
         return self.join(item, JoinType.right)
 
@@ -1086,15 +1073,6 @@ class QueryBuilder(Selectable, Term):
     @builder
     def except_of(self, other: "QueryBuilder") -> _SetOperation:
         return _SetOperation(self, other, SetOperation.except_of, wrapper_cls=self._wrapper_cls)
-
-    @builder
-    def minus(self, other: "QueryBuilder") -> _SetOperation:
-        return _SetOperation(self, other, SetOperation.minus, wrapper_cls=self._wrapper_cls)
-
-    @builder
-    def set(self, field: Union[Field, str], value: Any) -> "QueryBuilder":
-        field = Field(field) if not isinstance(field, Field) else field
-        self._updates.append((field, self._wrapper_cls(value)))
 
     def __add__(self, other: "QueryBuilder") -> _SetOperation:
         return self.union(other)
@@ -1166,9 +1144,6 @@ class QueryBuilder(Selectable, Term):
 
         self._joins.append(join)
 
-    def is_joined(self, table: Table) -> bool:
-        return any(table == join.item for join in self._joins)
-
     def _validate_table(self, term: Term) -> bool:
         """
         Returns False if the term references a table not already part of the
@@ -1194,28 +1169,8 @@ class QueryBuilder(Selectable, Term):
         subquery.alias = "sq%d" % self._subquery_count
         self._subquery_count += 1
 
-    def _apply_terms(self, *terms: Any) -> None:
-        """
-        Handy function for INSERT and REPLACE statements in order to check if
-        terms are introduced and how append them to `self._values`
-        """
-        if self._insert_table is None:
-            raise AttributeError("'Query' object has no attribute '%s'" % "insert")
-
-        if not terms:
-            return
-
-        if not isinstance(terms[0], (list, tuple, set)):
-            terms = [terms]
-
-        for values in terms:
-            self._values.append([value if isinstance(value, Term) else self.wrap_constant(value) for value in values])
-
     def __str__(self) -> str:
         return self.get_sql(dialect=self.dialect)
-
-    def __repr__(self) -> str:
-        return self.__str__()
 
     def __eq__(self, other: "QueryBuilder") -> bool:
         if not isinstance(other, QueryBuilder):
@@ -1393,24 +1348,10 @@ class QueryBuilder(Selectable, Term):
 
         return distinct
 
-    def _for_update_sql(self, **kwargs) -> str:
-        if self._for_update:
-            for_update = ' FOR UPDATE'
-        else:
-            for_update = ''
-
-        return for_update
-
     def _select_sql(self, **kwargs: Any) -> str:
         return "SELECT {distinct}{select}".format(
             distinct=self._distinct_sql(**kwargs),
             select=",".join(term.get_sql(with_alias=True, subquery=True, **kwargs) for term in self._selects),
-        )
-
-    def _insert_sql(self, **kwargs: Any) -> str:
-        return "INSERT {ignore}INTO {table}".format(
-            table=self._insert_table.get_sql(**kwargs),
-            ignore="IGNORE " if self._ignore else "",
         )
 
     def _replace_sql(self, **kwargs: Any) -> str:
@@ -1474,37 +1415,6 @@ class QueryBuilder(Selectable, Term):
 
     def _where_sql(self, quote_char: Optional[str] = None, **kwargs: Any) -> str:
         return " WHERE {where}".format(where=self._wheres.get_sql(quote_char=quote_char, subquery=True, **kwargs))
-
-    def _group_sql(
-        self,
-        quote_char: Optional[str] = None,
-        alias_quote_char: Optional[str] = None,
-        groupby_alias: bool = True,
-        **kwargs: Any,
-    ) -> str:
-        """
-        Produces the GROUP BY part of the query.  This is a list of fields. The clauses are stored in the query under
-        self._groupbys as a list fields.
-
-        If an groupby field is used in the select clause,
-        determined by a matching alias, and the groupby_alias is set True
-        then the GROUP BY clause will use the alias,
-        otherwise the entire field will be rendered as SQL.
-        """
-        clauses = []
-        selected_aliases = {s.alias for s in self._selects}
-        for field in self._groupbys:
-            if groupby_alias and field.alias and field.alias in selected_aliases:
-                clauses.append(format_quotes(field.alias, alias_quote_char or quote_char))
-            else:
-                clauses.append(field.get_sql(quote_char=quote_char, alias_quote_char=alias_quote_char, **kwargs))
-
-        sql = " GROUP BY {groupby}".format(groupby=",".join(clauses))
-
-        if self._with_totals:
-            return sql + " WITH TOTALS"
-
-        return sql
 
     def _orderby_sql(
         self,
