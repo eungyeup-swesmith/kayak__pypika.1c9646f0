@@ -51,7 +51,7 @@ class Node:
         return [node for node in self.nodes_() if isinstance(node, type)]
 
 
-class Term(Node):
+class Term():
     is_aggregate = False
 
     def __init__(self, alias: Optional[str] = None) -> None:
