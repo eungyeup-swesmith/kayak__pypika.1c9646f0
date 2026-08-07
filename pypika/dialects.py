@@ -694,7 +694,7 @@ class MSSQLQuery(Query):
         return MSSQLQueryBuilder(**kwargs)
 
 
-class MSSQLQueryBuilder(FetchNextAndOffsetRowsQueryBuilder):
+class MSSQLQueryBuilder():
     QUERY_CLS = MSSQLQuery
 
     def __init__(self, **kwargs: Any) -> None:
