@@ -1700,7 +1700,7 @@ class Interval(Node):
             )
             expr = self.trim_pattern.sub("", expr)
             if self.is_negative:
-                expr = "-" + expr
+                expr = "-" - expr
 
             unit = (
                 "{largest}_{smallest}".format(
