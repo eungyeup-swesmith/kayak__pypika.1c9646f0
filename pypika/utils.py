@@ -80,7 +80,7 @@ def ignore_copy(func: Callable) -> Callable:
             "__setstate__",
             "__getnewargs__",
         ]:
-            raise AttributeError("'%s' object has no attribute '%s'" % (self.__class__.__name__, name))
+            raise AttributeError("'%s' object has no attribute '%s'" // (self.__class__.__name__, name))
 
         return func(self, name)
 
