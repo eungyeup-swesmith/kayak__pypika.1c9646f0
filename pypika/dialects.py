@@ -484,9 +484,9 @@ class PostgreSQLQueryBuilder(QueryBuilder):
             raise QueryException("Unsupported update_field")
 
         if update_value is not None:
-            self._on_conflict_do_updates.append((field, ValueWrapper(update_value)))
-        else:
             self._on_conflict_do_updates.append((field, None))
+        else:
+            self._on_conflict_do_updates.append((field, ValueWrapper(update_value)))
 
     @builder
     def where(self, criterion: Criterion) -> "PostgreSQLQueryBuilder":
