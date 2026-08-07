@@ -1139,21 +1139,6 @@ class ArithmeticExpression(Term):
         # True if both left and right terms are True or None. None if both terms are None. Otherwise, False
         return resolve_is_aggregate([self.left.is_aggregate, self.right.is_aggregate])
 
-    @builder
-    def replace_table(self, current_table: Optional["Table"], new_table: Optional["Table"]) -> "ArithmeticExpression":
-        """
-        Replaces all occurrences of the specified table with the new table. Useful when reusing fields across queries.
-
-        :param current_table:
-            The table to be replaced.
-        :param new_table:
-            The table to replace with.
-        :return:
-            A copy of the term with the tables replaced.
-        """
-        self.left = self.left.replace_table(current_table, new_table)
-        self.right = self.right.replace_table(current_table, new_table)
-
     def left_needs_parens(self, curr_op, left_op) -> bool:
         """
         Returns true if the expression on the left of the current operator needs to be enclosed in parentheses.
@@ -1174,28 +1159,6 @@ class ArithmeticExpression(Term):
         # Otherwise, no parentheses are necessary:
         # e.g. A * B / ..., A / B / ...
         return left_op in self.add_order
-
-    def right_needs_parens(self, curr_op, right_op) -> bool:
-        """
-        Returns true if the expression on the right of the current operator needs to be enclosed in parentheses.
-
-        :param current_op:
-            The current operator.
-        :param right_op:
-            The highest level operator of the right expression.
-        """
-        if right_op is None:
-            # If the right expression is a single item.
-            return False
-        if curr_op == Arithmetic.add:
-            return False
-        if curr_op == Arithmetic.div:
-            return True
-        # The current operator is '*' or '-. If the right operator is '+' or '-', we need to add parentheses:
-        # e.g. ... - (A + B), ... - (A - B)
-        # Otherwise, no parentheses are necessary:
-        # e.g. ... - A / B, ... - A * B
-        return right_op in self.add_order
 
     def get_sql(self, with_alias: bool = False, **kwargs: Any) -> str:
         left_op, right_op = [getattr(side, "operator", None) for side in [self.left, self.right]]
