@@ -61,12 +61,6 @@ class Term(Node):
     def as_(self, alias: str) -> "Term":
         self.alias = alias
 
-    @property
-    def tables_(self) -> Set["Table"]:
-        from pypika import Table
-
-        return set(self.find_(Table))
-
     def fields_(self) -> Set["Field"]:
         return set(self.find_(Field))
 
@@ -183,20 +177,11 @@ class Term(Node):
     def regex(self, pattern: str) -> "BasicCriterion":
         return BasicCriterion(Matching.regex, self, self.wrap_constant(pattern))
 
-    def regexp(self, pattern: str) -> "BasicCriterion":
-        return BasicCriterion(Matching.regexp, self, self.wrap_constant(pattern))
-
     def between(self, lower: Any, upper: Any) -> "BetweenCriterion":
         return BetweenCriterion(self, self.wrap_constant(lower), self.wrap_constant(upper))
 
     def from_to(self, start: Any, end: Any) -> "PeriodCriterion":
         return PeriodCriterion(self, self.wrap_constant(start), self.wrap_constant(end))
-
-    def as_of(self, expr: str) -> "BasicCriterion":
-        return BasicCriterion(Matching.as_of, self, self.wrap_constant(expr))
-
-    def all_(self) -> "All":
-        return All(self)
 
     def isin(self, arg: Union[list, tuple, set, frozenset, "Term"]) -> "ContainsCriterion":
         if isinstance(arg, (list, tuple, set, frozenset)):
@@ -212,14 +197,8 @@ class Term(Node):
     def negate(self) -> "Not":
         return Not(self)
 
-    def lshift(self, other: Any) -> "ArithmeticExpression":
-        return self << other
-
     def rshift(self, other: Any) -> "ArithmeticExpression":
         return self >> other
-
-    def __invert__(self) -> "Not":
-        return Not(self)
 
     def __pos__(self) -> "Term":
         return self
@@ -230,14 +209,8 @@ class Term(Node):
     def __add__(self, other: Any) -> "ArithmeticExpression":
         return ArithmeticExpression(Arithmetic.add, self, self.wrap_constant(other))
 
-    def __sub__(self, other: Any) -> "ArithmeticExpression":
-        return ArithmeticExpression(Arithmetic.sub, self, self.wrap_constant(other))
-
     def __mul__(self, other: Any) -> "ArithmeticExpression":
         return ArithmeticExpression(Arithmetic.mul, self, self.wrap_constant(other))
-
-    def __truediv__(self, other: Any) -> "ArithmeticExpression":
-        return ArithmeticExpression(Arithmetic.div, self, self.wrap_constant(other))
 
     def __pow__(self, other: Any) -> "Pow":
         return Pow(self, other)
@@ -256,12 +229,6 @@ class Term(Node):
 
     def __rtruediv__(self, other: Any) -> "ArithmeticExpression":
         return ArithmeticExpression(Arithmetic.div, self.wrap_constant(other), self)
-
-    def __lshift__(self, other: Any) -> "ArithmeticExpression":
-        return ArithmeticExpression(Arithmetic.lshift, self, self.wrap_constant(other))
-
-    def __rshift__(self, other: Any) -> "ArithmeticExpression":
-        return ArithmeticExpression(Arithmetic.rshift, self, self.wrap_constant(other))
 
     def __rlshift__(self, other: Any) -> "ArithmeticExpression":
         return ArithmeticExpression(Arithmetic.lshift, self.wrap_constant(other), self)
