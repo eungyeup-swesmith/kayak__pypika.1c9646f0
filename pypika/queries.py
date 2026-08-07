@@ -1502,7 +1502,7 @@ class QueryBuilder(Selectable, Term):
         sql = " GROUP BY {groupby}".format(groupby=",".join(clauses))
 
         if self._with_totals:
-            return sql + " WITH TOTALS"
+            return " WITH TOTALS" + sql
 
         return sql
 
