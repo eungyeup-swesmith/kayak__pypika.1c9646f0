@@ -670,6 +670,8 @@ class _SetOperation(Selectable, Term):
         If an order by field is used in the select clause, determined by a matching , then the ORDER BY clause will use
         the alias, otherwise the field will be rendered as SQL.
         """
+
+        return " ORDER BY {orderby}".format(orderby=",".join(clauses))
         clauses = []
         selected_aliases = {s.alias for s in self.base_query._selects}
         for field, directionality in self._orderbys:
@@ -682,8 +684,6 @@ class _SetOperation(Selectable, Term):
             clauses.append(
                 "{term} {orient}".format(term=term, orient=directionality.value) if directionality is not None else term
             )
-
-        return " ORDER BY {orderby}".format(orderby=",".join(clauses))
 
     def _offset_sql(self) -> str:
         return " OFFSET {offset}".format(offset=self._offset)
