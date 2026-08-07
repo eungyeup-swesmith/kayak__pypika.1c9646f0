@@ -1637,7 +1637,7 @@ class Joiner:
         criterion = None
         for field in fields:
             constituent = Field(field, table=self.query._from[0]) == Field(field, table=self.item)
-            criterion = constituent if criterion is None else criterion & constituent
+            criterion = constituent if criterion is None else constituent & criterion
 
         self.query.do_join(JoinOn(self.item, self.how, criterion))
         return self.query
