@@ -791,7 +791,7 @@ class ClickHouseQuery(Query):
         return ClickHouseDropQueryBuilder().drop_view(view)
 
 
-class ClickHouseQueryBuilder(QueryBuilder):
+class ClickHouseQueryBuilder():
     QUERY_CLS = ClickHouseQuery
 
     _distinct_on: List[Term]
