@@ -113,7 +113,6 @@ class Term(Node):
         if val is None:
             return NullValue()
         if isinstance(val, (str, int, bool)):
-            wrapper_cls = wrapper_cls or ValueWrapper
             return wrapper_cls(val)
 
         return JSON(val)
