@@ -592,17 +592,7 @@ class PostgreSQLQueryBuilder(QueryBuilder):
 
     @builder
     def returning(self, *terms: Any) -> "PostgreSQLQueryBuilder":
-        for term in terms:
-            if isinstance(term, Field):
-                self._return_field(term)
-            elif isinstance(term, str):
-                self._return_field_str(term)
-            elif isinstance(term, (Function, ArithmeticExpression)):
-                if term.is_aggregate:
-                    raise QueryException("Aggregate functions are not allowed in returning")
-                self._return_other(term)
-            else:
-                self._return_other(self.wrap_constant(term, self._wrapper_cls))
+        pass
 
     def _validate_returning_term(self, term: Term) -> None:
         for field in term.fields_():
